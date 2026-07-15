@@ -117,5 +117,5 @@ def main():
             print(f"Unexpected error: {error}")
 
 
-    if __name__ == "__main__":
-        main()
+if __name__ == "__main__":
+    main()
