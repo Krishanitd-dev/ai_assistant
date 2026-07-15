@@ -39,16 +39,20 @@ def save_conversation(prompt, title, response, created_at):
     conn.close()
 
 def get_all_conversations():
-    conn = sqlite3.connect(DB_NAME)
-    cursor = conn.cursor()
-    cursor.execute("""
-        SELECT id, prompt, title, response, created_at
-        FROM conversations
-        ORDER BY id
-    """)
-    conversations = cursor.fetchall()
-    conn.close()
-    return conversations
+    try:
+        conn = sqlite3.connect(DB_NAME)
+        cursor = conn.cursor()
+        cursor.execute("""
+            SELECT id, prompt, title, response, created_at
+            FROM conversations
+            ORDER BY id
+        """)
+        conversations = cursor.fetchall()
+        conn.close()
+        return conversations
+    except sqlite3.Error as error:
+        print(f"Database error: {error}")
+        return []
 
 def search_conversation(keyword):
     conn = sqlite3.connect(DB_NAME)

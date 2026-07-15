@@ -1,17 +1,31 @@
 # ai_assistant
 
 ## Overview 
+A Python-based AI Assistant that uses the Groq API to answer questions and stores conversation history in SQLite. 
 
-## Features
+## Features/Menu
+====== AI Assistant ======
+1. Ask AI
+2. View History
+3. Search History
+4. Delete Conversation
+5. Display Statistics
+6. Export Conversation
+7. Exit
+Enter your choice: 
+
+## Structure 
+![alt text](image-1.png)
+
 ## Technologies Used
 - Python
-- OpenAI API
+- OpenAI Python SDK
 - SQLite
 - python-dotenv
 
-## 
-## 
-## 
+## Run
+python app.py
+
 ## OpenAI-compatible API  - Groq's free API
 https://console.groq.com
 api_key=os.getenv("GROQ_API_KEY")
@@ -29,7 +43,13 @@ Save the dependencies:
 pip freeze > requirements.txt
 
 ## Screenshots
+![alt text](image.png)
 
 ## Future Improvements
 PDF export
 Markdown export
+GUI version
+Conversation summaries
+AI-powered search
+Conversation editing
+
