@@ -3,7 +3,7 @@ from datetime import datetime
 import os
 
 DB_NAME = 'conversations.db'
-created_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
 
 def create_database():
     
@@ -15,13 +15,14 @@ def create_database():
         prompt TEXT,
         response TEXT,
         title TEXT,
-        created_at TEXT
+        created_at TEXT,
+        favorite INTEGER DEFAULT 0
         )
     """)
     conn.commit()
     conn.close()
 
-def save_conversation(prompt, title, response, created_at):
+def save_conversation(prompt, title, response, created_at, favorite=0):
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
      
@@ -33,6 +34,7 @@ def save_conversation(prompt, title, response, created_at):
             title,
             response,
             created_at,
+            
               
     ))
     conn.commit()
@@ -43,7 +45,7 @@ def get_all_conversations():
         conn = sqlite3.connect(DB_NAME)
         cursor = conn.cursor()
         cursor.execute("""
-            SELECT id, prompt, title, response, created_at
+            SELECT id, prompt, title, response, created_at, favorite
             FROM conversations
             ORDER BY id
         """)
@@ -54,11 +56,11 @@ def get_all_conversations():
         print(f"Database error: {error}")
         return []
 
-def search_conversation(keyword):
+def search_conversations(keyword):
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
     cursor.execute("""
-        SELECT id, prompt, title, response, created_at
+        SELECT id, prompt, title, response, created_at, favorite
         FROM conversations
         WHERE prompt LIKE ?
         ORDER BY id
@@ -94,7 +96,7 @@ def export_conversation(conversation_id):
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
     cursor.execute("""
-        SELECT id, prompt, title, response, created_at
+        SELECT id, prompt, title, response, created_at, favorite
         FROM conversations
         WHERE id = ?
         """, (conversation_id,)
@@ -105,7 +107,7 @@ def export_conversation(conversation_id):
         conn.close() 
         return None
     
-    id, prompt, title, response, created_at = conversation
+    id, prompt, title, response, created_at, favorite = conversation
     conn.close()
 
     os.makedirs("exports", exist_ok=True)
@@ -129,3 +131,19 @@ def delete_conversation(conversation_id):
     delete = cursor.rowcount
     conn.close()
     return delete
+
+def make_favorite(conversation_id):
+    conn = sqlite3.connect(DB_NAME)
+    cursor = conn.cursor()
+    cursor.execute("""
+        UPDATE conversations
+        SET favorite = 1
+        WHERE id = ?
+        """, (conversation_id,)
+    )
+    conn.commit()
+
+    updated = cursor.rowcount
+    conn.close()
+    return updated
+

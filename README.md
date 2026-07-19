@@ -11,7 +11,9 @@ A Python-based AI Assistant that uses the Groq API to answer questions and store
 4. Delete Conversation
 5. Display Statistics
 6. Export Conversation
-7. Exit
+7. Mark Favorite
+8. Exit
+
 Enter your choice: 
 
 ## Structure 

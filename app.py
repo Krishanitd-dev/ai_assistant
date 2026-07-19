@@ -1,4 +1,4 @@
-from database import create_database, save_conversation, delete_conversation, make_favorite, get_all_conversations, export_conversation, search_conversation, get_statistics
+from database import create_database, save_conversation, delete_conversation, make_favorite, get_all_conversations, export_conversation, search_conversations, get_statistics
 from services.ai_service import get_ai_response, generate_title
 from datetime import datetime
 from prompts import TITLE_PROMPT, ASSISTANT_PROMPT
@@ -55,11 +55,11 @@ def main():
                     print("Search keyword cnnot be empty.")
                     continue
 
-                result = search_conversation(keyword)
+                result = search_conversations(keyword)
                 if not result:
                     print("No matching conversation found")
                 else:
-                    for id, prompt, title, response, created_at in result:
+                    for id, prompt, title, response, created_at, favorite in result:
                         print("\n------Search Result------")
                         print(f"conversation #{id}")
                         print(f"question: {prompt}")
