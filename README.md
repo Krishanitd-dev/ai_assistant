@@ -15,7 +15,7 @@ A Python-based AI Assistant that uses the Groq API to answer questions and store
 Enter your choice: 
 
 ## Structure 
-![alt text](image-1.png)
+![alt text](image-2.png)
 
 ## Technologies Used
 - Python

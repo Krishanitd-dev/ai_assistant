@@ -1,4 +1,4 @@
-from database import create_database, save_conversation, delete_conversation, get_all_conversations, export_conversation, search_conversation, get_statistics
+from database import create_database, save_conversation, delete_conversation, make_favorite, get_all_conversations, export_conversation, search_conversation, get_statistics
 from services.ai_service import get_ai_response, generate_title
 from datetime import datetime
 from prompts import TITLE_PROMPT, ASSISTANT_PROMPT
@@ -15,7 +15,8 @@ def main():
             print("4. Delete Conversation")
             print("5. Display Statistics")
             print("6. Export Conversation")
-            print("7. Exit")
+            print("7. Make Favorite")
+            print("8. Exit")
 
             choice = input("Enter your choice: ")
 
@@ -36,9 +37,12 @@ def main():
                 if not conversations:
                     print("No conversations found.")
                 else:
-                    for id, prompt, title, response, created_at in conversations:
+                    for id, prompt, title, response, created_at, favorite in conversations:
                         print("\n------View History------")
-                        print(f"conversation #{id}")
+                        if favorite == 1:
+                            print(f"conversation #{id} ⭐")
+                        else:
+                            print(f"conversation #{id}")
                         print(f"Title: {title}")
                         print(f"question: {prompt}")
                         print(f"Answer: {response}")
@@ -104,9 +108,22 @@ def main():
                 else:
                     print(f"Conversation exported successfully.")
                     print(f"Saved as:{filename}")
-                
-
+             
+            
             elif choice == '7':
+                try:
+                    conversation_id = int(input("Enter your favorite conversation's ID: "))
+                    
+                except ValueError:
+                    print("Please enter a valid conversation ID.")
+                    continue
+                updated = make_favorite(conversation_id)
+                if updated == 0:
+                       print("Conversation not found.")
+                else:
+                        print("Conversation marked as favorite.")
+
+            elif choice == '8':
                 print("Thank you for using the AI Assistant. Goodbye!")
                 break
 
